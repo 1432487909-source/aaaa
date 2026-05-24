@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>金鳞云端养殖</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        }
+        body {
+            background: #F8F9FA;
+            color: #212529;
+            font-size: 16px;
+            line-height: 1.6;
+            padding-bottom: 80px;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .container {
+            padding: 20px;
+            max-width: 750px;
+            margin: 0 auto;
+        }
+        /* 顶部导航 */
+        .top-nav {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            padding: 16px 20px;
+            text-align: center;
+            font-size: 22px;
+            color: #D4AF37;
+            font-weight: 700;
+            position: sticky;
+            top: 0;
+            z-index: 999;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+            letter-spacing: 1px;
+        }
+        /* 实时数据看板 */
+        .data-board {
+            background: linear-gradient(135deg, #FFFFFF 0%, #FFF9E5 100%);
+            border-radius: 16px;
+            padding: 24px 20px;
+            margin: 20px 0;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            text-align: center;
+            box-shadow: 0 8px 32px rgba(212, 175, 55, 0.08);
+            border: 1px solid rgba(212, 175, 55, 0.15);
+        }
+        .data-item .num {
+            font-size: 32px;
+            font-weight: 800;
+            color: #D4AF37;
+            margin-bottom: 6px;
+            text-shadow: 0 0 20px rgba(212, 175, 55, 0.2);
+            transition: all 0.3s;
+        }
+        .data-item .label {
+            font-size: 14px;
+            color: #6C757D;
+            font-weight: 500;
+        }
+        /* banner */
+        .banner {
+            width: 100%;
+            height: 180px;
+            background: linear-gradient(135deg, #FFFFFF 0%, #FFF4D6 50%, #FFFFFF 100%);
+            border-radius: 16px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #D4AF37;
+            font-size: 24px;
+            font-weight: 700;
+            text-align: center;
+            padding: 20px;
+            line-height: 1.6;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            position: relative;
+            overflow: hidden;
+        }
+        .banner::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.08), transparent);
+            animation: shine 3s infinite;
+        }
+        @keyframes shine {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+        /* 快捷入口 */
+        .fun-box {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 12px;
+            margin: 25px 0;
+        }
+        .fun-item {
+            background: #FFFFFF;
+            border-radius: 14px;
+            padding: 18px 8px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(0,0,0,0.05);
+            cursor: pointer;
+        }
+        .fun-item:active {
+            transform: scale(0.95);
+            background: #F1F3F5;
+        }
+        .fun-item p {
+            margin-top: 8px;
+            color: #495057;
+            font-size: 13px;
+            font-weight: 500;
+        }
+        .icon {
+            font-size: 28px;
+            color: #D4AF37;
+            display: block;
+            margin-bottom: 4px;
+        }
+        /* 卡片 */
+        .card {
+            background: #FFFFFF;
+            border-radius: 16px;
+            padding: 22px;
+            margin-bottom: 20px;
+            line-height: 1.8;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+            border: 1px solid rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+        }
+        .card:active { transform: translateY(2px); }
+        .card-title {
+            color: #D4AF37;
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 14px;
+            letter-spacing: 0.5px;
+        }
+        /* 认养档位 */
+        .level-card {
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        .level-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.08), transparent);
+            border-radius: 0 0 0 100%;
+        }
+        .profit-text {
+            color: #28a745;
+            font-weight: 700;
+            font-size: 18px;
+        }
+        .buy-btn {
+            display: block;
+            width: 100%;
+            background: linear-gradient(135deg, #D4AF37 0%, #B8941F 100%);
+            color: #FFFFFF;
+            text-align: center;
+            padding: 14px;
+            border-radius: 12px;
+            margin-top: 16px;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            font-size: 17px;
+            box-shadow: 0 4px 12px rgba(212, 175, 55, 0.25);
+            transition: all 0.3s ease;
+            letter-spacing: 1px;
+        }
+        .buy-btn:active {
+            transform: scale(0.97);
+            box-shadow: 0 2px 8px rgba(212, 175, 55, 0.15);
+        }
+        .empty-tip {
+            text-align: center;
+            color: #ADB5BD;
+            padding: 50px 0;
+            font-size: 16px;
+        }
+        /* 底部tab */
+        .tab-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 70px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            display: flex;
+            border-top: 1px solid rgba(0,0,0,0.08);
+            max-width: 750px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 999;
+        }
+        .tab-item {
+            flex: 1;
+            text-align: center;
+            padding-top: 12px;
+            color: #6C757D;
+            font-size: 13px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .tab-item.active {
+            color: #D4AF37;
+        }
+        .tab-icon {
+            font-size: 22px;
+            margin-bottom: 4px;
+            display: block;
+        }
+        /* 页面切换动画 */
+        .page { display: none; }
+        .page.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* 保障条目 */
+        .safe-item {
+            background: #FFFFFF;
+            padding: 18px;
+            border-radius: 12px;
+            margin-bottom: 12px;
+            border: 1px solid rgba(0,0,0,0.05);
+            font-size: 16px;
+        }
+        /* 商城分类 */
+        .mall-tabs {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 20px;
+            overflow-x: auto;
+            padding-bottom: 8px;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+        .mall-tabs::-webkit-scrollbar { display: none; }
+        .mall-tab {
+            background: #F1F3F5;
+            padding: 10px 20px;
+            border-radius: 24px;
+            font-size: 15px;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(0,0,0,0.03);
+        }
+        .mall-tab.active {
+            background: linear-gradient(135deg, #D4AF37 0%, #B8941F 100%);
+            color: #FFFFFF;
+            font-weight: 600;
+            box-shadow: 0 4px 12px rgba(212, 175, 55, 0.2);
+        }
+        /* 商品列表 */
+        .goods-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+        .goods-card {
+            background: #FFFFFF;
+            border-radius: 14px;
+            overflow: hidden;
+            border: 1px solid rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+        }
+        .goods-card:active { transform: scale(0.97); }
+        .goods-img {
+            width: 100%;
+            height: 140px;
+            background: #F8F9FA;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ADB5BD;
+            font-size: 14px;
+        }
+        .goods-info { padding: 14px; }
+        .goods-name {
+            font-size: 15px;
+            margin-bottom: 8px;
+            line-height: 1.4;
+            height: 42px;
+            overflow: hidden;
+            font-weight: 500;
+            color: #212529;
+        }
+        .goods-price {
+            color: #D4AF37;
+            font-weight: 700;
+            font-size: 19px;
+            margin-bottom: 8px;
+        }
+        /* 个人中心 */
+        .user-header {
+            background: linear-gradient(135deg, #FFFFFF 0%, #FFF9E5 100%);
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            border: 1px solid rgba(212, 175, 55, 0.1);
+        }
+        .user-avatar {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: #D4AF37;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            color: #fff;
+        }
+        .user-info h3 {
+            font-size: 20px;
+            margin-bottom: 4px;
+            color: #212529;
+        }
+        .user-info p {
+            color: #6C757D;
+            font-size: 14px;
+        }
+        .menu-list {
+            background: #FFFFFF;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+        .menu-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 18px 20px;
+            border-bottom: 1px solid rgba(0,0,0,0.04);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .menu-item:last-child { border-bottom: none; }
+        .menu-item:active { background: #F1F3F5; }
+        .menu-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .menu-icon {
+            font-size: 20px;
+            color: #D4AF37;
+        }
+        .menu-arrow {
+            color: #ADB5BD;
+            font-size: 16px;
+        }
+        /* 订单管理 */
+        .order-tabs {
+            display: flex;
+            margin-bottom: 20px;
+            background: #FFFFFF;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+        .order-tab {
+            flex: 1;
+            text-align: center;
+            padding: 12px;
+            font-size: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .order-tab.active {
+            background: linear-gradient(135deg, #D4AF37 0%, #B8941F 100%);
+            color: #fff;
+            font-weight: 600;
+        }
+        .order-card {
+            background: #FFFFFF;
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 15px;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+        .order-status {
+            color: #28a745;
+            font-weight: 600;
+        }
+        .order-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+        .order-info h4 {
+            font-size: 17px;
+            margin-bottom: 4px;
+            color: #212529;
+        }
+        .order-info p {
+            color: #6C757D;
+            font-size: 14px;
+        }
+        .order-price {
+            color: #D4AF37;
+            font-size: 18px;
+            font-weight: 700;
+        }
+        .order-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+        .order-btn {
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .order-btn.primary {
+            background: linear-gradient(135deg, #D4AF37 0%, #B8941F 100%);
+            color: #fff;
+        }
+        .order-btn.secondary {
+            background: #F1F3F5;
+            color: #212529;
+        }
+        /* 收益明细 */
+        .profit-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(0,0,0,0.04);
+        }
+        .profit-item:last-child { border-bottom: none; }
+        .profit-left p:first-child {
+            font-size: 16px;
+            margin-bottom: 4px;
+            color: #212529;
+        }
+        .profit-left p:last-child {
+            color: #ADB5BD;
+            font-size: 13px;
+        }
+        .profit-right { text-align: right; }
+        .profit-right .amount {
+            color: #28a745;
+            font-size: 17px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+        .profit-right .time {
+            color: #ADB5BD;
+            font-size: 13px;
+        }
+        /* 弹窗 */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal {
+            background: #FFFFFF;
+            border-radius: 16px;
+            padding: 24px;
+            width: 85%;
+            max-width: 400px;
+            text-align: center;
+            border: 1px solid rgba(212, 175, 55, 0.15);
+        }
+        input[type="number"] {
+            width: 100%;
+            padding: 12px;
+            margin: 15px 0;
+            background: #F8F9FA;
+            border: 1px solid rgba(0,0,0,0.1);
+            border-radius: 8px;
+            color: #212529;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- 顶部标题 -->
+<div class="top-nav">金鳞云端养殖</div>
+<div class="container">
+    <!-- 首页 -->
+    <div class="page active" id="home">
+        <div class="data-board">
+            <div class="data-item">
+                <div class="num" id="userCount">1286</div>
+                <div class="label">累计认养人数</div>
+            </div>
+            <div class="data-item">
+                <div class="num" id="petCount">3752</div>
+                <div class="label">认养爬宠数量</div>
+            </div>
+            <div class="data-item">
+                <div class="num" id="profitCount">428.6</div>
+                <div class="label">累计收益(万元)</div>
+            </div>
+        </div>
+        <div class="banner">
+            云端认养爬宠<br>基地全额兜底回收 稳享养殖收益
+        </div>
+        <div class="fun-box">
+            <div class="fun-item" onclick="switchPage('adopt')">
+                <span class="icon">🐊</span>
+                <p>立即认养</p>
+            </div>
+            <div class="fun-item" onclick="switchPage('mall')">
+                <span class="icon">🛒</span>
+                <p>爬宠商城</p>
+            </div>
+            <div class="fun-item" onclick="switchPage('goods')">
+                <span class="icon">✨</span>
+                <p>精品鉴赏</p>
+            </div>
+            <div class="fun-item" onclick="switchPage('farm')">
+                <span class="icon">🏭</span>
+                <p>基地入驻</p>
+            </div>
+            <div class="fun-item" onclick="switchPage('safe')">
+                <span class="icon">🛡️</span>
+                <p>养殖保障</p>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-title">盈利模式说明</div>
+            <p>1. 用户线上出资认养爬宠繁殖组</p>
+            <p>2. 合作基地全程专业饲养繁育</p>
+            <p>3. 繁育产出蛋品<span class="profit-text">基地全额回收</span></p>
+            <p>4. 回收货款直接作为投资人纯收益</p>
+            <p>5. 实时监控养殖状态，收益公开透明</p>
+        </div>
+        <div class="card">
+            <div class="card-title">年化收益参考</div>
+            <p>基础原色繁殖组：年化收益约<span class="profit-text">39.01%</span></p>
+            <p>精品血统繁殖组：年化收益约<span class="profit-text">39.61%</span></p>
+            <p>高端品相繁殖组：年化收益约<span class="profit-text">40.45%</span></p>
+            <p class="profit-text" style="margin-top:8px">无滞销风险，收益稳健可观</p>
+        </div>
+    </div>
+
+    <!-- 认养中心 -->
+    <div class="page" id="adopt">
+        <div class="card-title" style="text-align:center;margin:25px 0;font-size:24px">繁殖组认养档位</div>
+        <div class="card level-card">
+            <div class="card-title">基础原色繁殖组</div>
+            <p>配置：1公3母标准繁育组</p>
+            <p>认养本金：2999元</p>
+            <p>年均产蛋：65枚</p>
+            <p>单枚回收价：18元</p>
+            <p class="profit-text">年度预估收益：1170元</p>
+            <p>年化回报率：39.01%</p>
+            <button class="buy-btn" onclick="confirmAdopt('基础原色繁殖组',2999)">立即认养</button>
+        </div>
+        <div class="card level-card">
+            <div class="card-title">精品血统繁殖组</div>
+            <p>配置：1公3母标准繁育组</p>
+            <p>认养本金：4999元</p>
+            <p>年均产蛋：90枚</p>
+            <p>单枚回收价：22元</p>
+            <p class="profit-text">年度预估收益：1980元</p>
+            <p>年化回报率：39.61%</p>
+            <button class="buy-btn" onclick="confirmAdopt('精品血统繁殖组',4999)">立即认养</button>
+        </div>
+        <div class="card level-card">
+            <div class="card-title">高端品相繁殖组</div>
+            <p>配置：1公3母标准繁育组</p>
+            <p>认养本金：8999元</p>
+            <p>年均产蛋：130枚</p>
+            <p>单枚回收价：28元</p>
+            <p class="profit-text">年度预估收益：3640元</p>
+            <p>年化回报率：40.45%</p>
+            <button class="buy-btn" onclick="confirmAdopt('高端品相繁殖组',8999)">立即认养</button>
+        </div>
+    </div>
+
+    <!-- 爬宠商城 -->
+    <div class="page" id="mall">
+        <div class="card-title" style="text-align:center;margin:25px 0;font-size:24px">爬宠商城</div>
+        <div class="mall-tabs" id="mallTabs">
+            <div class="mall-tab active" data-filter="all">全部商品</div>
+            <div class="mall-tab" data-filter="live">活体爬宠</div>
+            <div class="mall-tab" data-filter="feed">专用饲料</div>
+            <div class="mall-tab" data-filter="device">饲养设备</div>
+            <div class="mall-tab" data-filter="acc">周边用品</div>
+        </div>
+        <div class="goods-list" id="goodsContainer">
+            <div class="goods-card" data-category="live">
+                <div class="goods-img">鬃狮蜥幼苗</div>
+                <div class="goods-info">
+                    <div class="goods-name">原色鬃狮蜥幼苗 健康全品</div>
+                    <div class="goods-price">¥199</div>
+                    <button class="buy-btn" style="padding:10px;font-size:15px;">立即购买</button>
+                </div>
+            </div>
+            <div class="goods-card" data-category="feed">
+                <div class="goods-img">鬃狮蜥专用粮</div>
+                <div class="goods-info">
+                    <div class="goods-name">金鳞专用鬃狮蜥粮 500g</div>
+                    <div class="goods-price">¥68</div>
+                    <button class="buy-btn" style="padding:10px;font-size:15px;">立即购买</button>
+                </div>
+            </div>
+            <div class="goods-card" data-category="device">
+                <div class="goods-img">UVB紫外线灯</div>
+                <div class="goods-info">
+                    <div class="goods-name">爬宠专用UVB紫外线灯 10.0</div>
+                    <div class="goods-price">¥128</div>
+                    <button class="buy-btn" style="padding:10px;font-size:15px;">立即购买</button>
+                </div>
+            </div>
+            <div class="goods-card" data-category="device">
+                <div class="goods-img">恒温饲养箱</div>
+                <div class="goods-info">
+                    <div class="goods-name">爬宠智能恒温饲养箱 60cm</div>
+                    <div class="goods-price">¥399</div>
+                    <button class="buy-btn" style="padding:10px;font-size:15px;">立即购买</button>
+                </div>
+            </div>
+            <div class="goods-card" data-category="feed">
+                <div class="goods-img">钙粉维生素</div>
+                <div class="goods-info">
+                    <div class="goods-name">爬宠专用钙粉+维生素套装</div>
+                    <div class="goods-price">¥89</div>
+                    <button class="buy-btn" style="padding:10px;font-size:15px;">立即购买</button>
+                </div>
+            </div>
+            <div class="goods-card" data-category="live">
+                <div class="goods-img">豹纹守宫幼苗</div>
+                <div class="goods-info">
+                    <div class="goods-name">豹纹守宫幼苗 入门首选</div>
+                    <div class="goods-price">¥129</div>
+                    <button class="buy-btn" style="padding:10px;font-size:15px;">立即购买</button>
+                </div>
+            </div>
+            <div class="goods-card" data-category="acc">
+                <div class="goods-img">爬宠装饰</div>
+                <div class="goods-info">
+                    <div class="goods-name">仿真岩石爬宠躲避洞穴</div>
+                    <div class="goods-price">¥49</div>
+                    <button class="buy-btn" style="padding:10px;font-size:15px;">立即购买</button>
+                </div>
+            </div>
+            <div class="goods-card" data-category="live">
+                <div class="goods-img">睫角守宫</div>
+                <div class="goods-info">
+                    <div class="goods-name">精品睫角守宫 发色优秀</div>
+                    <div class="goods-price">¥299</div>
+                    <button class="buy-btn" style="padding:10px;font-size:15px;">立即购买</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 精品鉴赏 -->
+    <div class="page" id="goods">
+        <div class="card-title" style="text-align:center;margin:25px 0;font-size:24px">精品爬宠品相鉴赏</div>
+        <div class="card">
+            <div class="card-title">原色鬃狮蜥</div>
+            <p>纹路清晰，体质强健，环境适应力强</p>
+            <p>入门优选繁育品种，产蛋稳定性高</p>
+        </div>
+        <div class="card">
+            <div class="card-title">精品血统鬃狮蜥</div>
+            <p>发色均匀饱满，血统纯正优良</p>
+            <p>繁育能力出众，收益回报稳定</p>
+        </div>
+        <div class="card">
+            <div class="card-title">顶级高端鬃狮蜥</div>
+            <p>完美体态品相，市场认可度高</p>
+            <p>繁育潜力大，长期收益价值更高</p>
+        </div>
+        <div class="card">
+            <div class="card-title">标准化繁育基地</div>
+            <p>恒温恒湿饲养环境，专业光照温控设备</p>
+            <p>无菌养护管理，保障种宠健康产蛋</p>
+        </div>
+    </div>
+
+    <!-- 我的蜥宠 -->
+    <div class="page" id="pet">
+        <div class="card-title" style="text-align:center;margin:25px 0;font-size:24px">我的养殖资产</div>
+        <div class="card">
+            <div class="card-title">资产统计</div>
+            <p>当前持有组数：<span class="profit-text" id="myGroupCount">0组</span></p>
+            <p>累计产蛋数量：<span class="profit-text" id="myEggCount">0枚</span></p>
+            <p>养殖周期时长：<span class="profit-text">0天</span></p>
+            <p>实时监控状态：<span class="profit-text">未开通</span></p>
+            <button class="buy-btn" onclick="showMonitorModal()">查看实时监控</button>
+        </div>
+        <div class="card">
+            <div class="card-title">我的认养列表</div>
+            <div id="myAdoptList">
+                <div class="empty-tip">暂无认养记录</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 收益中心 -->
+    <div class="page" id="profit">
+        <div class="card-title" style="text-align:center;margin:25px 0;font-size:24px">收益结算中心</div>
+        <div class="card">
+            <div class="card-title">账户收益概况</div>
+            <p>今日收益：<span class="profit-text" id="todayProfit">0.00元</span></p>
+            <p>累计总收益：<span class="profit-text" id="totalProfit">0.00元</span></p>
+            <p>可提现余额：<span class="profit-text" id="balance">0.00元</span></p>
+            <p>结算规则：蛋品回收当日结算到账</p>
+            <button class="buy-btn" onclick="showWithdrawModal()">立即提现</button>
+        </div>
+        <div class="card">
+            <div class="card-title">收益明细</div>
+            <div id="profitDetailList">
+                <div class="empty-tip">暂无收益记录</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 基地入驻 -->
+    <div class="page" id="farm">
+        <div class="card-title" style="text-align:center;margin:25px 0;font-size:24px">养殖基地合作入驻</div>
+        <div class="card">
+            <div class="card-title">平台合作优势</div>
+            <p>✅ 海量线上投资客源</p>
+            <p>✅ 统一兜底回收模式</p>
+            <p>✅ 标准化运营方案</p>
+            <p>✅ 系统化结算体系</p>
+        </div>
+        <div class="card">
+            <div class="card-title">入驻要求</div>
+            <p>1. 正规养殖资质</p>
+            <p>2. 固定养殖场地</p>
+            <p>3. 遵守回收协议</p>
+            <p>4. 可开放监控</p>
+        </div>
+        <div class="card">
+            <div class="card-title">合作收益</div>
+            <p>托管服务费 + 孵化营收 + 流量扶持</p>
+        </div>
+    </div>
+
+    <!-- 保障说明 -->
+    <div class="page" id="safe">
+        <div class="card-title" style="text-align:center;margin:25px 0;font-size:24px">养殖权益保障</div>
+        <div class="safe-item">✅ 全额蛋品回收，杜绝投资亏损风险</div>
+        <div class="safe-item">✅ 养殖损耗兜底，种宠损耗免费补齐</div>
+        <div class="safe-item">✅ 全程实时监控，养殖状态随时查看</div>
+        <div class="safe-item">✅ 正规资金结算，账目明细公开可查</div>
+        <div class="safe-item">✅ 统一繁育标准，保障稳定产蛋数量</div>
+        <div class="safe-item">✅ 无隐形消费，投入成本清晰透明</div>
+    </div>
+
+    <!-- 订单管理 -->
+    <div class="page" id="orders">
+        <div class="card-title" style="text-align:center;margin:25px 0;font-size:24px">我的订单</div>
+        <div class="order-tabs" id="orderTabs">
+            <div class="order-tab active" data-type="all">全部订单</div>
+            <div class="order-tab" data-type="adopt">认养订单</div>
+            <div class="order-tab" data-type="mall">商城订单</div>
+        </div>
+        <div id="orderContainer">
+            <div class="empty-tip">暂无订单</div>
+        </div>
+    </div>
+
+    <!-- 个人中心 -->
+    <div class="page" id="profile">
+        <div class="card-title" style="text-align:center;margin:25px 0;font-size:24px">个人中心</div>
+        <div class="user-header">
+            <div class="user-avatar">🦎</div>
+            <div class="user-info">
+                <h3>金鳞用户</h3>
+                <p>ID：JL888666 | 认证用户</p>
+            </div>
+        </div>
+        <div class="menu-list">
+            <div class="menu-item" onclick="switchPage('orders')">
+                <div class="menu-left">
+                    <span class="menu-icon">📋</span>
+                    <span>我的订单</span>
+                </div>
+                <span class="menu-arrow">›</span>
+            </div>
+            <div class="menu-item" onclick="switchPage('pet')">
+                <div class="menu-left">
+                    <span class="menu-icon">🦎</span>
+                    <span>我的蜥宠</span>
+                </div>
+                <span class="menu-arrow">›</span>
+            </div>
+            <div class="menu-item" onclick="switchPage('profit')">
+                <div class="menu-left">
+                    <span class="menu-icon">💰</span>
+                    <span>收益中心</span>
+                </div>
+                <span class="menu-arrow">›</span>
+            </div>
+            <div class="menu-item" onclick="alert('暂无新消息')">
+                <div class="menu-left">
+                    <span class="menu-icon">🔔</span>
+                    <span>消息通知</span>
+                </div>
+                <span class="menu-arrow">›</span>
+            </div>
+            <div class="menu-item" onclick="alert('账户设置功能开发中')">
+                <div class="menu-left">
+                    <span class="menu-icon">⚙️</span>
+                    <span>账户设置</span>
+                </div>
+                <span class="menu-arrow">›</span>
+            </div>
+            <div class="menu-item" onclick="alert('客服电话：400-888-9999')">
+                <div class="menu-left">
+                    <span class="menu-icon">📞</span>
+                    <span>联系客服</span>
+                </div>
+                <span class="menu-arrow">›</span>
+            </div>
+            <div class="menu-item" onclick="alert('《金鳞云端养殖用户服务协议》')">
+                <div class="menu-left">
+                    <span class="menu-icon">📜</span>
+                    <span>用户协议</span>
+                </div>
+                <span class="menu-arrow">›</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 底部tab导航 -->
+<div class="tab-bar" id="tabBar">
+    <div class="tab-item active" data-page="home">
+        <span class="tab-icon">🏠</span>
+        <span>首页</span>
+    </div>
+    <div class="tab-item" data-page="adopt">
+        <span class="tab-icon">📦</span>
+        <span>认养</span>
+    </div>
+    <div class="tab-item" data-page="mall">
+        <span class="tab-icon">🛒</span>
+        <span>商城</span>
+    </div>
+    <div class="tab-item" data-page="pet">
+        <span class="tab-icon">🦎</span>
+        <span>蜥宠</span>
+    </div>
+    <div class="tab-item" data-page="profile">
+        <span class="tab-icon">👤</span>
+        <span>我的</span>
+    </div>
+</div>
+
+<!-- 监控弹窗 -->
+<div class="modal-overlay" id="monitorModal" style="display:none;" onclick="closeMonitorModal()">
+    <div class="modal" onclick="event.stopPropagation()">
+        <div class="card-title">实时监控画面</div>
+        <p style="margin:20px 0;">📹 养殖基地实时画面</p>
+        <div style="background:#F8F9FA;height:200px;display:flex;align-items:center;justify-content:center;border-radius:12px;margin-bottom:15px;">
+            <span style="color:#ADB5BD;">监控连接中...</span>
+        </div>
+        <button class="buy-btn" onclick="closeMonitorModal()">关闭</button>
+    </div>
+</div>
+
+<!-- 提现弹窗 -->
+<div class="modal-overlay" id="withdrawModal" style="display:none;" onclick="closeWithdrawModal()">
+    <div class="modal" onclick="event.stopPropagation()">
+        <div class="card-title">提现申请</div>
+        <p>可提现余额：<span class="profit-text" id="withdrawBalance">0.00元</span></p>
+        <input type="number" id="withdrawAmount" placeholder="请输入提现金额">
+        <button class="buy-btn" onclick="submitWithdraw()">确认提现</button>
+        <button class="buy-btn" style="background:#6c757d;margin-top:8px;" onclick="closeWithdrawModal()">取消</button>
+    </div>
+</div>
+
+<script>
+    // ---------- 数据持久化 ----------
+    const STORAGE_KEY = 'jinlin_orders';
+    const PROFIT_KEY = 'jinlin_profits';
+    function getOrders() {
+        try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; } catch (e) { return []; }
+    }
+    function saveOrders(orders) { localStorage.setItem(STORAGE_KEY, JSON.stringify(orders)); }
+    function addOrder(order) { const orders = getOrders(); orders.unshift(order); saveOrders(orders); }
+    function getProfits() { try { return JSON.parse(localStorage.getItem(PROFIT_KEY)) || []; } catch (e) { return []; } }
+    function saveProfits(profits) { localStorage.setItem(PROFIT_KEY, JSON.stringify(profits)); }
+    function addProfit(record) { const profits = getProfits(); profits.unshift(record); saveProfits(profits); }
+
+    // ---------- 页面切换 ----------
+    function switchPage(pageId) {
+        document.querySelectorAll('.page').forEach(page => { page.classList.remove('active'); });
+        const target = document.getElementById(pageId);
+        if (target) {
+            target.classList.add('active');
+            window.scrollTo(0, 0);
+            if (pageId === 'orders') renderOrders();
+            if (pageId === 'pet') updatePetPage();
+            if (pageId === 'profit') updateProfitPage();
+            if (pageId === 'home') updateHomeData();
+        }
+        const tabMap = { home: true, adopt: true, mall: true, pet: true, profile: true };
+        if (tabMap[pageId]) {
+            document.querySelectorAll('.tab-item').forEach(item => {
+                item.classList.remove('active');
+                if (item.dataset.page === pageId) item.classList.add('active');
+            });
+        } else {
+            document.querySelectorAll('.tab-item').forEach(item => item.classList.remove('active'));
+        }
+    }
+
+    document.getElementById('tabBar').addEventListener('click', function(e) {
+        const tabItem = e.target.closest('.tab-item');
+        if (!tabItem) return;
+        const pageId = tabItem.dataset.page;
+        if (pageId) switchPage(pageId);
+    });
+
+    // ---------- 认养逻辑 ----------
+    function confirmAdopt(name, price) {
+        if (confirm(`确认认养【${name}】\n认养金额：${price}元\n后续将为您开启养殖托管服务`)) {
+            const order = {
+                id: 'JL' + new Date().getTime(),
+                type: 'adopt',
+                name: name,
+                price: price,
+                status: '养殖中',
+                time: new Date().toISOString().slice(0, 10),
+                spec: '1公3母标准繁育组'
+            };
+            addOrder(order);
+            alert('认养成功！您可以在"我的订单"中查看详情');
+            updatePetData();
+        }
+    }
+
+    // ---------- 订单渲染 ----------
+    function renderOrders(filter = 'all') {
+        const orders = getOrders();
+        const container = document.getElementById('orderContainer');
+        let filtered = orders;
+        if (filter === 'adopt') filtered = orders.filter(o => o.type === 'adopt');
+        if (filter === 'mall') filtered = orders.filter(o => o.type === 'mall');
+        if (filtered.length === 0) { container.innerHTML = '<div class="empty-tip">暂无订单</div>'; return; }
+        container.innerHTML = filtered.map(order => `
+            <div class="order-card" data-type="${order.type}">
+                <div class="order-header">
+                    <span>订单号：${order.id}</span>
+                    <span class="order-status">${order.status}</span>
+                </div>
+                <div class="order-content">
+                    <div class="order-info">
+                        <h4>${order.name}</h4>
+                        <p>${order.spec || '数量：1'}</p>
+                    </div>
+                    <div class="order-price">¥${order.price}</div>
+                </div>
+                <div class="order-footer">
+                    <button class="order-btn secondary" onclick="alert('订单详情：${order.name}')">查看详情</button>
+                    ${order.type === 'adopt' ? '<button class="order-btn primary" onclick="showMonitorModal()">查看监控</button>' : '<button class="order-btn primary" onclick="alert(\'再次购买\')">再次购买</button>'}
+                </div>
+            </div>
+        `).join('');
+    }
+
+    document.getElementById('orderTabs').addEventListener('click', function(e) {
+        const tab = e.target.closest('.order-tab');
+        if (!tab) return;
+        document.querySelectorAll('.order-tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        renderOrders(tab.dataset.type);
+    });
+
+    // ---------- 我的蜥宠 ----------
+    function updatePetData() {
+        const orders = getOrders().filter(o => o.type === 'adopt');
+        const groupCount = orders.length;
+        const eggCount = groupCount * 20 + Math.floor(Math.random() * 30);
+        document.getElementById('myGroupCount').innerText = groupCount + '组';
+        document.getElementById('myEggCount').innerText = eggCount + '枚';
+        const listContainer = document.getElementById('myAdoptList');
+        if (orders.length === 0) {
+            listContainer.innerHTML = '<div class="empty-tip">暂无认养记录</div>';
+        } else {
+            listContainer.innerHTML = orders.map(o => `
+                <div class="profit-item">
+                    <div class="profit-left">
+                        <p>${o.name}</p>
+                        <p>认养时间：${o.time}</p>
+                    </div>
+                    <div class="profit-right">
+                        <div class="amount">已产蛋${Math.floor(Math.random()*30)+10}枚</div>
+                        <div class="time">预估收益：¥${Math.floor(o.price*0.39)}</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+    }
+    function updatePetPage() { updatePetData(); }
+
+    // ---------- 收益中心 ----------
+    function updateProfitPage() {
+        const profits = getProfits();
+        const total = profits.reduce((sum, r) => sum + r.amount, 0);
+        const today = profits.filter(r => r.date === new Date().toISOString().slice(0, 10)).reduce((s, r) => s + r.amount, 0);
+        document.getElementById('todayProfit').innerText = today.toFixed(2) + '元';
+        document.getElementById('totalProfit').innerText = total.toFixed(2) + '元';
+        document.getElementById('balance').innerText = total.toFixed(2) + '元';
+        document.getElementById('withdrawBalance').innerText = total.toFixed(2) + '元';
+        const detailContainer = document.getElementById('profitDetailList');
+        if (profits.length === 0) {
+            detailContainer.innerHTML = '<div class="empty-tip">暂无收益记录</div>';
+        } else {
+            detailContainer.innerHTML = profits.slice(0, 10).map(r => `
+                <div class="profit-item">
+                    <div class="profit-left">
+                        <p>${r.desc}</p>
+                        <p>${r.note}</p>
+                    </div>
+                    <div class="profit-right">
+                        <div class="amount">+${r.amount.toFixed(2)}元</div>
+                        <div class="time">${r.time}</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+    }
+
+    function mockProfitGeneration() {
+        const lastGen = localStorage.getItem('lastProfitGen') || '2026-05-23';
+        const today = new Date().toISOString().slice(0, 10);
+        if (lastGen !== today) {
+            const adoptOrders = getOrders().filter(o => o.type === 'adopt');
+            if (adoptOrders.length > 0) {
+                const record = {
+                    desc: '繁殖组产蛋回收',
+                    note: `产蛋数量：${Math.floor(Math.random()*20)+5}枚 × 22元/枚`,
+                    amount: (Math.random() * 200 + 100),
+                    time: today + ' 09:15',
+                    date: today
+                };
+                addProfit(record);
+                localStorage.setItem('lastProfitGen', today);
+            }
+        }
+    }
+
+    // ---------- 提现 ----------
+    function showWithdrawModal() {
+        const balance = parseFloat(document.getElementById('balance').innerText);
+        if (balance <= 0) { alert('当前无可提现余额'); return; }
+        document.getElementById('withdrawBalance').innerText = balance.toFixed(2) + '元';
+        document.getElementById('withdrawModal').style.display = 'flex';
+    }
+    function closeWithdrawModal() { document.getElementById('withdrawModal').style.display = 'none'; }
+    function submitWithdraw() {
+        const amount = parseFloat(document.getElementById('withdrawAmount').value);
+        const balance = parseFloat(document.getElementById('balance').innerText);
+        if (!amount || amount <= 0) { alert('请输入有效金额'); return; }
+        if (amount > balance) { alert('余额不足'); return; }
+        alert(`提现申请已提交：${amount}元\n预计2小时内到账`);
+        closeWithdrawModal();
+    }
+
+    // ---------- 监控弹窗 ----------
+    function showMonitorModal() { document.getElementById('monitorModal').style.display = 'flex'; }
+    function closeMonitorModal() { document.getElementById('monitorModal').style.display = 'none'; }
+
+    // ---------- 商城筛选 ----------
+    document.getElementById('mallTabs').addEventListener('click', function(e) {
+        const tab = e.target.closest('.mall-tab');
+        if (!tab) return;
+        document.querySelectorAll('.mall-tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        const filter = tab.dataset.filter;
+        document.querySelectorAll('#goodsContainer .goods-card').forEach(card => {
+            if (filter === 'all' || card.dataset.category === filter) {
+                card.style.display = 'block';
+            } else {
+                card.style.display = 'none';
+            }
+        });
+    });
+
+    // ---------- 数字动画 ----------
+    function animateNumber(elementId, target, duration = 2000) {
+        const element = document.getElementById(elementId);
+        const start = parseFloat(element.innerText.replace(/,/g, ''));
+        const increment = (target - start) / (duration / 16);
+        let current = start;
+        const timer = setInterval(() => {
+            current += increment;
+            if ((increment > 0 && current >= target) || (increment < 0 && current <= target)) {
+                clearInterval(timer); current = target;
+            }
+            element.innerText = elementId === 'profitCount' ? current.toFixed(1) : Math.floor(current);
+        }, 16);
+    }
+    function updateHomeData() {
+        animateNumber('userCount', 1286);
+        animateNumber('petCount', 3752);
+        animateNumber('profitCount', 428.6);
+    }
+
+    // ---------- 初始化 ----------
+    window.addEventListener('load', function() {
+        updateHomeData();
+        mockProfitGeneration();
+        setTimeout(() => { updatePetData(); updateProfitPage(); }, 100);
+        setInterval(() => {
+            const userEl = document.getElementById('userCount');
+            const petEl = document.getElementById('petCount');
+            const profitEl = document.getElementById('profitCount');
+            if (userEl && petEl && profitEl && document.getElementById('home').classList.contains('active')) {
+                const newUser = parseInt(userEl.innerText) + Math.floor(Math.random() * 3) + 1;
+                const newPet = parseInt(petEl.innerText) + Math.floor(Math.random() * 8) + 2;
+                const newProfit = parseFloat(profitEl.innerText) + (Math.random() * 0.5);
+                animateNumber('userCount', newUser);
+                animateNumber('petCount', newPet);
+                animateNumber('profitCount', newProfit);
+            }
+        }, 30000);
+    });
+
+    // ---------- 商城购买 ----------
+    document.getElementById('goodsContainer').addEventListener('click', function(e) {
+        if (e.target.classList.contains('buy-btn')) {
+            const card = e.target.closest('.goods-card');
+            const name = card.querySelector('.goods-name').innerText;
+            const priceText = card.querySelector('.goods-price').innerText.replace('¥', '');
+            const price = parseInt(priceText);
+            if (confirm(`确认购买【${name}】\n金额：¥${price}`)) {
+                const order = {
+                    id: 'JL' + new Date().getTime(),
+                    type: 'mall',
+                    name: name,
+                    price: price,
+                    status: '已完成',
+                    time: new Date().toISOString().slice(0, 10),
+                    spec: '数量：1'
+                };
+                addOrder(order);
+                alert('购买成功！可在我的订单中查看');
+            }
+        }
+    });
+</script>
+</body>
+</html>
